@@ -79,7 +79,7 @@ Solvit's locked box is three linked contracts. Each has a deadline, and only one
 | **Recheck** | The watcher pays the buyer if the money is in the account | The seller can take it back |
 
 ```mermaid
-flowchart LR
+flowchart TD
     S([Seller]) -->|locks NOID| L[Lock]
     L -->|"watcher: payment matches"| H[Hold]
     L -->|"deadline: never paid"| S2([Seller gets it back])
