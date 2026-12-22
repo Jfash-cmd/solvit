@@ -60,7 +60,7 @@ const h=p?`1 NOID is about <b>₦${p.ngn.toLocaleString('en-NG',{minimumFraction
 document.addEventListener('input',e=>{if(e.target.name==='noid')quote()});
 const liveForm=()=>`<a class="back" href="#/trades">← Trades</a><div class="panel"><form novalidate><div><label>NOID to sell<input name="noid" inputmode="decimal" placeholder="0.2" aria-describedby="e-noid"></label><p class="err" id="e-noid"></p></div><div><label>Naira you’ll get<input name="ngn" inputmode="numeric" aria-describedby="rate e-ngn"></label><p class="err" id="e-ngn"></p></div><p class="wide cap" id="rate"></p><div class="wide"><label>Buyer's Parano1d address<input name="buyer" readonly value="${esc(liveDb.me?.buyer||'')}"></label><p class="cap">This is our test buyer, so you can finish the sale yourself.</p><p class="err" id="e-buyer"></p></div><label>Time to pay<select name="pay">${opts([[10,'10 minutes'],[30,'30 minutes'],[60,'1 hour']])}</select></label><label>Safety hold<select name="hold">${opts([[3,'3 minutes'],[10,'10 minutes'],[30,'30 minutes']])}</select></label><p class="wide cap">The hold ends at a fixed time: the full time to pay, plus the hold. Paying early doesn’t make it end sooner.</p><div class="wide"><button class="btn">Lock NOID</button><p class="cap" style="margin-top:10px">${PRACTICE?'Practice mode. No real NOID moves.':'This moves real NOID from the test wallet into the contract.'}</p><p class="err" id="e-form" role="alert"></p></div></form></div>`;
 const cur=()=>trades.find(t=>location.hash==='#/t/'+t.id);
-const jumps={wait:[['pay','Pay in Demo Bank'],['late','Time runs out']],hold:[['ask','Freeze'],['end','Hold ends']],recheck:[['late','Not confirmed']]};
+const jumps={wait:[['pay','Pay in Demo Bank'],['late','Skip to deadline']],hold:[['ask','Freeze'],['end','Skip the hold']],recheck:[['late','Skip the recheck']]};
 const route=()=>cur()?'trade':{'#/new':'new','#/trades':'trades'}[location.hash]||'home';
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 function render(focus){const el=$('#app');if(!el){$('#list').innerHTML=home().replace(/<(\/?)h1[^>]*>/g,(m,c)=>c?'</div>':'<div class="h">').replace(/<(\/?)h2/g,'<$1h3');$('[data-n=home]').classList.add('on');return}
@@ -70,8 +70,8 @@ el.innerHTML=r==='trade'?bar('Trade '+t.id)+`<div class="pad">${trade(t)}</div>`
 document.title=({home:'Dashboard',new:'New sale',trades:'Trades'}[r]||t.id)+' | Solvit';
 document.querySelectorAll('[data-n]').forEach(a=>{const on=a.dataset.n===(r==='trade'?'trades':r);a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
 let b=[];if(!LIVE&&t&&jumps[t.s])b=jumps[t.s].filter(x=>x[0]!=='ask').map(([k,x])=>[k,x,t.id]);
-if(!LIVE&&r==='trades'){const w=trades.find(t=>t.s==='wait'),h=trades.find(t=>t.s==='hold');if(w)b.push(['pay',`Pay ₦${num(w.ngn)} in Demo Bank`,w.id]);if(h)b.push(['end','Hold ends',h.id]);}
-$('#demo').innerHTML=!b.length?'':`<div class="demo"><span>Preview</span>${b.map(([k,x,id])=>k==='pay'?`<a href="bank.html#/send/${id}">${x}</a>`:`<button data-a="${k}" data-for="${id}">${x}</button>`).join('')}</div>`;
+if(!LIVE&&r==='trades'){const w=trades.find(t=>t.s==='wait'),h=trades.find(t=>t.s==='hold');if(w)b.push(['pay',`Pay ₦${num(w.ngn)} in Demo Bank`,w.id]);if(h)b.push(['end','Skip the hold',h.id]);}
+$('#demo').innerHTML=!b.length?'':`<div class="demo"><span>Try it</span>${b.map(([k,x,id])=>k==='pay'?`<a href="bank.html#/send/${id}">${x}</a>`:`<button data-a="${k}" data-for="${id}">${x}</button>`).join('')}</div>`;
 quote();if(focus)$('#app h1')?.focus({preventScroll:true})}
 // Cards lift and slide to their new column when a trade changes state.
 function set(t,s,ms,dur){const old=new Map([...document.querySelectorAll('#app .board .card')].map(c=>[c.dataset.id,c.getBoundingClientRect()]));

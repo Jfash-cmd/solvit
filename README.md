@@ -15,7 +15,7 @@ The seller never presses "release", so they can't press it by mistake.
 
 ![Solvit's website: sell NOID without a release button](docs/images/landing.png)
 
-[What Solvit does](#what-solvit-does) · [Proof on mainnet](#proof-on-mainnet) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Problems we know about](#problems-we-know-about-and-how-we-would-solve-them) · [Run it](#run-it)
+**[Open the website](https://jfash-cmd.github.io/solvit/)** · **[Try the app](https://jfash-cmd.github.io/solvit/app.html)** (sample data) · [What Solvit does](#what-solvit-does) · [Proof on mainnet](#proof-on-mainnet) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Problems we know about](#problems-we-know-about-and-how-we-would-solve-them) · [Run it](#run-it)
 
 ## What Solvit does
 
@@ -199,7 +199,9 @@ Solvit is not fully trustless. It removes the release button and limits what eac
 
 ## Run it
 
-You need Node.js 26. There are no packages to install.
+**In your browser, sample data.** Open the [app](https://jfash-cmd.github.io/solvit/app.html). Nothing to install, and no NOID or naira moves.
+
+To run the real watcher and Demo Bank, you need Node.js 26. There are no packages to install.
 
 **Practice, no NOID.** A pretend node with fast blocks:
 
@@ -254,7 +256,7 @@ npm test
 |---|---|
 | Contracts, watcher, Demo Bank and app | ✅ Working together with real NOID |
 | Public proof of every real sale | ✅ `npm run verify` |
-| Public website | Not online yet |
+| Public website | ✅ [Online](https://jfash-cmd.github.io/solvit/), with sample data only. Real NOID runs on your own computer |
 | Demo video | Not recorded yet |
 | Real bank | Not connected |
 
