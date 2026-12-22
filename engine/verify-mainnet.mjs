@@ -1,4 +1,4 @@
-// Checks Solvit's real sales against public Parano1d data. No node, wallet, key or install needed.
+// Checks Solvit's test sales on mainnet (real NOID, our own addresses) against public Parano1d data. No node, wallet, key or install needed.
 //   node engine/verify-mainnet.mjs
 // For each sale it checks that every transaction is confirmed, that each contract's NOID went to the next
 // contract in the chain, and that the last step paid the buyer or returned the seller's NOID.

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Jfash-cmd/solvit/actions/workflows/ci.yml/badge.svg)](https://github.com/Jfash-cmd/solvit/actions/workflows/ci.yml)
 [![network](https://img.shields.io/badge/Parano1d-mainnet-000000)](#proof-on-mainnet)
-[![sales](https://img.shields.io/badge/real%20sales%20verified-7%20of%207-5b84b8)](#check-it-yourself)
+[![sales](https://img.shields.io/badge/mainnet%20test%20sales%20verified-7%20of%207-5b84b8)](#check-it-yourself)
 [![licence](https://img.shields.io/badge/licence-MIT-84888b)](LICENSE)
 
 **When it's paid, it's released. No release button.**
@@ -14,6 +14,7 @@ The seller never presses "release", so they can't press it by mistake.
 > **Why it exists.** I was selling crypto while talking with friends, and I almost released it before the money had arrived. Escrow would not have saved me, because escrow only protects you until you press the button. So Solvit takes the button away.
 
 ![Solvit's website: sell NOID without a release button](docs/images/landing.png)
+*The website. The dashboard in this picture shows **sample data**, not real trades or a real balance.*
 
 **[Open the website](https://jfash-cmd.github.io/solvit/)** · **[Try the app](https://jfash-cmd.github.io/solvit/app.html)** (sample data) · [What Solvit does](#what-solvit-does) · [Proof on mainnet](#proof-on-mainnet) · [Check it yourself](#check-it-yourself) · [How it works](#how-it-works) · [Problems we know about](#problems-we-know-about-and-how-we-would-solve-them) · [Run it](#run-it)
 
@@ -27,13 +28,16 @@ The seller never presses "release", so they can't press it by mistake.
 
 ## Proof on mainnet
 
-A real sale made through the app, with real NOID and pretend naira:
+**These are our own tests.** The NOID, contracts and transactions are real. The seller and buyer are both our test addresses, and the naira is pretend. Nobody outside the project has used Solvit yet.
+
+A test sale made through the app:
 
 ![Trade S-107 in the app, marked REAL and Sold, with each step and its transaction](docs/images/real-sale.png)
+*0.2 real NOID. The ₦5,000 was typed in for the test, before we added the live price. It is not what 0.2 NOID is worth.*
 
 All of this ran on Parano1d mainnet on 22 December 2026:
 
-| Real sale | Path the NOID took | Who got it |
+| Test sale | Path the NOID took | Who got it |
 |---|---|---|
 | Honest sale | Lock → Hold → Buyer | Buyer |
 | Never paid | Lock → Seller | Seller |
@@ -98,6 +102,7 @@ flowchart TD
 5. **Collect.** When the hold ends, the buyer collects.
 
 ![New sale: the naira amount fills in from the live NOID price](docs/images/new-sale.png)
+*Practice mode: the price is live, but the wallet and NOID are pretend.*
 
 ### When the bank says "paid" and it isn't true
 
@@ -246,7 +251,7 @@ npm test
 | [`engine/app.mjs`](engine/app.mjs) | Local service that runs everything and serves the screens |
 | [`engine/price.mjs`](engine/price.mjs) | The live NOID price in naira |
 | [`engine/fake-node.mjs`](engine/fake-node.mjs) | Pretend node for practice and tests |
-| [`engine/verify-mainnet.mjs`](engine/verify-mainnet.mjs) | Checks our real sales against public data |
+| [`engine/verify-mainnet.mjs`](engine/verify-mainnet.mjs) | Checks our mainnet test sales against public data |
 | [`ui/`](ui) | Website, app and Demo Bank screens |
 | [`docs/contract-test.md`](docs/contract-test.md) | The mainnet test plan, results and transactions |
 
@@ -255,7 +260,7 @@ npm test
 | | |
 |---|---|
 | Contracts, watcher, Demo Bank and app | ✅ Working together with real NOID |
-| Public proof of every real sale | ✅ `npm run verify` |
+| Public proof of every mainnet test sale | ✅ `npm run verify` |
 | Public website | ✅ [Online](https://jfash-cmd.github.io/solvit/), with sample data only. Real NOID runs on your own computer |
 | Demo video | Not recorded yet |
 | Real bank | Not connected |

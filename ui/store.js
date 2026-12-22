@@ -1,13 +1,13 @@
 // Shared by Solvit and the Demo Bank. Sample data lives in this browser only. In live mode it all comes from the local service.
-const MIN=6e4,HR=36e5,KEY='solvit-demo-2';
+const MIN=6e4,HR=36e5,KEY='solvit-demo-3';
 const seed=()=>{const now=Date.now(),trades=[
-{id:'S-104',noid:100,ngn:17000,buyer:'o1q7m…4xke',s:'hold',end:now+18*MIN+42e3,dur:30*MIN},
-{id:'S-105',noid:250,ngn:42500,buyer:'o1zt2…9dfa',s:'wait',end:now+52*MIN,dur:HR},
-{id:'S-106',noid:40,ngn:6800,buyer:'o1h8c…t3wn',s:'wait',end:now+95*MIN,dur:2*HR},
-{id:'S-102',noid:600,ngn:102000,buyer:'o1k4e…m7rs',s:'recheck',end:now+21*HR+7*MIN,dur:24*HR},
-{id:'S-101',noid:80,ngn:13600,buyer:'o1p9x…c2vj',s:'done',end:0},
-{id:'S-099',noid:150,ngn:25500,buyer:'o1d3n…y8ua',s:'back',end:0}];
-return {at:now,trades,log:[{id:2,code:'S-104',amt:17000,at:now-11*MIN,real:true,seen:'ok'},{id:1,code:'S-101',amt:13600,at:now-26*HR,real:true,seen:'ok'}]}};
+{id:'S-104',noid:.5,ngn:85,buyer:'o1q7m…4xke',s:'hold',end:now+18*MIN+42e3,dur:30*MIN},
+{id:'S-105',noid:.4,ngn:68,buyer:'o1zt2…9dfa',s:'wait',end:now+52*MIN,dur:HR},
+{id:'S-106',noid:.2,ngn:34,buyer:'o1h8c…t3wn',s:'wait',end:now+95*MIN,dur:2*HR},
+{id:'S-102',noid:.3,ngn:51,buyer:'o1k4e…m7rs',s:'recheck',end:now+21*HR+7*MIN,dur:24*HR},
+{id:'S-101',noid:1,ngn:170,buyer:'o1p9x…c2vj',s:'done',end:0},
+{id:'S-099',noid:.6,ngn:102,buyer:'o1d3n…y8ua',s:'back',end:0}];
+return {at:now,trades,log:[{id:2,code:'S-104',amt:85,at:now-11*MIN,real:true,seen:'ok'},{id:1,code:'S-101',amt:170,at:now-26*HR,real:true,seen:'ok'}]}};
 // Sample timers go stale, so a demo left alone for six hours starts fresh.
 function readDb(){if(LIVE)return liveDb;try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.trades&&d.log&&Date.now()-d.at<6*HR)return d}catch{}const d=seed();writeDb(d);return d}
 function writeDb(d){if(LIVE)return;d.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(d))}catch{}}
