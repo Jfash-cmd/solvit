@@ -1,0 +1,129 @@
+[
+ {
+  "sale": "Honest sale",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "b78106be32f37cfc23c2b01d0b0c88317b81732eb92e6bed66784b941bc40c36"
+   },
+   {
+    "to": "hold",
+    "tx": "be52b50ba725da45accd7c43348ec45de8b1e863fb7753f187dd70fd57aafcd4"
+   },
+   {
+    "to": "buyer",
+    "tx": "8b1e38c1f0c1b45f85a807148c154741593b0521abc3b4a60cd81a294e811a11"
+   }
+  ]
+ },
+ {
+  "sale": "Never paid",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "d7c4e95556825fab1e51cf1b9a74eb62f3595ebb4b038849d4f7a8cd8a9ac6f6"
+   },
+   {
+    "to": "seller",
+    "tx": "da46bd113f18786f0262dbd43c3743a5fc64fe952b5df534cd0f29ed0bcfe10b"
+   }
+  ]
+ },
+ {
+  "sale": "False payment, frozen",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "1e3705fe76cf131fe902771d76e08c7e698b9f00b2e7eaaff7126c912c2a5ef8"
+   },
+   {
+    "to": "hold",
+    "tx": "da173297e87f94d10d4bff952dadd18d57a519629e523e73a3e955a3ee1392a0"
+   },
+   {
+    "to": "recheck",
+    "tx": "762e97148614b8d886c495447fe7a7a21c1b3938f4d857384f7580bdc89bd206"
+   },
+   {
+    "to": "seller",
+    "tx": "25a0cbc3c9fec48ceb7cd9a91a545a1027fceead49baa223d103bbcdc7adcbf9"
+   }
+  ]
+ },
+ {
+  "sale": "Frozen, but really paid",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "3034fb6fce58360975a00c7e5714e977ac7ccaf2487ff74bdec69db3c197c74a"
+   },
+   {
+    "to": "hold",
+    "tx": "36d7bc0b8aaf6b96f01f0fa79f4afb365c06bb0fdfedc3c77fffd6200635b70a"
+   },
+   {
+    "to": "recheck",
+    "tx": "d86b6635c088a3e0b322aed16765bde40f33bfeb56af8841860b4dd240ea0443"
+   },
+   {
+    "to": "buyer",
+    "tx": "428843afd53a7216a16698bb92e37a264ce2178c5e46669e30116a5d14e9c34a"
+   }
+  ]
+ },
+ {
+  "sale": "Sale with five cheating attempts",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "8fdd7d363e8f6e2ec54b2946173b9dd225f3fc6eed3df333cdb8300db51442fe"
+   },
+   {
+    "to": "hold",
+    "tx": "a1a768bfb1a859fcef4dce94ea193bbc3395c4642a3c5343fae915bbc87176b2"
+   },
+   {
+    "to": "recheck",
+    "tx": "1413397bbbc007725eff92781c01daa183933cff6cda295c5405cc8e68f97d17"
+   },
+   {
+    "to": "buyer",
+    "tx": "6423adcc6112c05114ddaadae96684979fe92ff1497e1d03322085d7ffbb62a9"
+   }
+  ]
+ },
+ {
+  "sale": "Real watcher, first sale",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "6ca444ca746bd1195e74054733d94b9ade8c74b26bf465a7d117977cb4bb41b1"
+   },
+   {
+    "to": "hold",
+    "tx": "185b62fd4286ea65b1f7e713ddc587e184d21c699040ea9f06c9c042085878cc"
+   },
+   {
+    "to": "buyer",
+    "tx": "e3c623ae106e3f5f86da1d68ffed57feff7aac98889c7acfcf8c93701bb1b4e1"
+   }
+  ]
+ },
+ {
+  "sale": "Made through the app (S-107)",
+  "steps": [
+   {
+    "to": "lock",
+    "tx": "f3f9bf78542b9d1639fa705ae17a19d898e26f8da133c86a171e96d35f511c34"
+   },
+   {
+    "to": "hold",
+    "tx": "0da74480be9279fc964f22c8f4e38e0ae1db53aa4233880a4e749f35e57c70be"
+   },
+   {
+    "to": "buyer",
+    "tx": "84cfd60946021e143908467f54e28c3b8d806e6c683c32b4cac95c2a462ff4bd"
+   }
+  ]
+ }
+]

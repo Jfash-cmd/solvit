@@ -61,6 +61,8 @@ Shortened deadlines were used, minutes instead of hours.
 
 ## Transactions on Parano1d mainnet
 
+Run `npm run verify` to check them against public data.
+
 | Step | Transaction |
 |---|---|
 | Honest sale / locked | `b78106be32f37cfc23c2b01d0b0c88317b81732eb92e6bed66784b941bc40c36` |

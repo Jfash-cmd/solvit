@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node engine/app.mjs",
     "practice": "node engine/app.mjs --practice",
-    "test": "node --test engine/app.test.mjs engine/watcher.test.mjs"
+    "test": "node --test engine/app.test.mjs engine/watcher.test.mjs",
+    "verify": "node engine/verify-mainnet.mjs"
   }
 }
