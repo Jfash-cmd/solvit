@@ -1,0 +1,17 @@
+# Keys, databases and logs never belong here
+engine/data/
+*.pem
+*.key
+*.db
+*.db-*
+.env*
+*.log
+*.out
+engine/addrs.txt
+# Local tools and notes
+node-check/
+research/
+brand/
+.claude/
+solvit-registration.md
+node_modules/

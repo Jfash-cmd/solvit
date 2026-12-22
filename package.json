@@ -1,0 +1,14 @@
+{
+  "name": "solvit",
+  "version": "0.1.0",
+  "description": "When it's paid, it's released. No release button. Peer-to-peer NOID sales on Parano1d.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "start": "node engine/app.mjs",
+    "practice": "node engine/app.mjs --practice",
+    "test": "node --test engine/app.test.mjs engine/watcher.test.mjs"
+  }
+}
